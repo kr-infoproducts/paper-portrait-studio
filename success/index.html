@@ -72,14 +72,22 @@ a{color:inherit}
 .avatar{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
 .from{font-weight:800}.snip{font-size:18px;color:#707070}
 
-.confirm{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px;margin:22px 0 12px;cursor:pointer;user-select:none;font-size:18px;font-weight:600}
+.confirm{position:relative;display:flex;gap:16px;align-items:center;background:#fff3c4;border:3px solid var(--pink);border-radius:14px;padding:18px 16px;margin:26px 0 18px;cursor:pointer;user-select:none;font-size:18px;font-weight:600;line-height:1.4}
 .confirm input{position:absolute;opacity:0}
-.confirm:focus-within{outline:3px solid #9dbdf0;outline-offset:2px}
-.box{flex:none;width:24px;height:24px;border:2px solid var(--navy);border-radius:6px;display:grid;place-items:center;transition:.15s}
+.confirm:focus-within{outline:3px solid #9dbdf0;outline-offset:3px}
+.confirm strong{display:block;font-size:21px;font-weight:800;color:#b8286b;margin-bottom:2px}
+.box{flex:none;width:42px;height:42px;background:#fff;border:3px solid var(--pink);border-radius:9px;display:grid;place-items:center;transition:.15s}
 .box svg{opacity:0}
-.checked,.checked .box{border-color:var(--ok)}
-.checked .box{background:var(--ok)}.checked .box svg{opacity:1}
-.shake{animation:shake .35s}
+/* Pulses until it's ticked, then the course button takes over */
+.confirm:not(.checked){animation:tickPulse 1.8s ease-in-out infinite}
+@keyframes tickPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(228,70,143,.5)}
+  50%{transform:scale(1.02);box-shadow:0 0 0 10px rgba(228,70,143,0)}
+}
+.checked{background:#e9f6ed;border-color:var(--ok)}
+.confirm.checked strong{color:var(--ok)}
+.checked .box{background:var(--ok);border-color:var(--ok)}.checked .box svg{opacity:1}
+.confirm.shake:not(.checked){animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .cta{display:block;text-align:center;text-decoration:none;background:var(--pink);color:#fff;font-weight:800;font-size:20px;padding:18px 14px;border-radius:12px;box-shadow:0 4px 0 var(--navy);transition:.15s}
 .cta.locked{background:#747f91;box-shadow:0 4px 0 #566072;cursor:not-allowed}
@@ -171,8 +179,8 @@ src="https://www.facebook.com/tr?id=3630370627122409&ev=PageView&noscript=1"
 
   <label class="confirm" id="confirm">
     <input type="checkbox" id="confirmBox" autocomplete="off">
-    <span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
-    <span>Got it. I'll sign in with the <b>same email I paid with</b>.</span>
+    <span class="box"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+    <span><strong id="confirmTitle">Tap here to unlock your course</strong>Got it. I'll sign in with the <b>same email I paid with</b>.</span>
   </label>
 
   <a class="cta" id="cta" href="https://whop.com/easy-paper-arts/" target="_blank" rel="noopener">Access Paper Portrait Studio →</a>
@@ -212,12 +220,15 @@ src="https://www.facebook.com/tr?id=3630370627122409&ev=PageView&noscript=1"
   const box = document.getElementById('confirmBox');
   const label = document.getElementById('confirm');
   const note = document.getElementById('ctaNote');
+  const title = document.getElementById('confirmTitle');
   function update() {
     label.classList.toggle('checked', box.checked);
     cta.classList.toggle('locked', !box.checked);
+    title.textContent = box.checked ? 'Unlocked! Now tap the button below' : 'Tap here to unlock your course';
     note.textContent = box.checked ? 'Opens Whop in a new tab' : 'Tick the box above to unlock the button';
   }
   box.addEventListener('change', update);
+  label.addEventListener('animationend', () => label.classList.remove('shake'));
   update();
   cta.addEventListener('click', e => {
     if (box.checked) return;
