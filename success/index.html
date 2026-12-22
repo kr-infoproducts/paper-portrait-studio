@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3630370627122409');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zx6exfht41");
+</script>
+<!-- End Microsoft Clarity -->
+<script>
+  // Some payment methods return here even when the payment failed
+  if (/^(failed|canceled)$/.test(new URLSearchParams(location.search).get('status'))) location.replace('/checkout/');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're In! | Paper Portrait Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f7fe;--card:#fff;--ink:#1f2a3d;--navy:#1F4FA8;--pink:#E4468F;--muted:#5f6b80;--line:#cfdef5;--red:#b3402e;--red-bg:#fdeeea;--ok:#2f7d4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h4,h5{font-family:Fraunces,Georgia,serif;font-weight:700}
+a{color:inherit}
+.topbar{background:var(--navy);color:#fff;text-align:center;font-size:14px;padding:10px 16px}
+.topbar a{font-weight:700}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+
+.progress{display:flex;gap:6px;margin-bottom:22px}
+.p-step{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.p-bar{height:6px;border-radius:99px;background:var(--line);margin-bottom:6px}
+.done{color:var(--ok)}.done .p-bar{background:var(--ok)}
+.now{color:#b8286b}.now .p-bar{background:linear-gradient(90deg,var(--pink) 50%,var(--line) 50%)}
+
+.hero{text-align:center;margin-bottom:22px}
+.hero h1{font-size:32px;line-height:1.15;color:var(--navy);margin-bottom:8px}
+.hero p{font-size:17px}
+.hero b{background:#ffe08a;padding:0 4px;border-radius:3px}
+
+.alert{background:var(--red-bg);border:2px solid var(--red);border-radius:14px;padding:16px;margin-bottom:26px}
+.alert-tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;margin-bottom:8px}
+.alert h2{font-size:20px;line-height:1.3;color:#5a1d12;margin-bottom:6px}
+.alert p{font-size:15px;color:#4a2a22}
+.email-box{margin-top:12px;background:#fff;border:1.5px dashed var(--red);border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px}
+
+.steps-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.step>div:last-child{flex:1;min-width:0}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 16px Fraunces,Georgia,serif}
+.step h3{font-size:17px;font-weight:800;line-height:1.3;margin-bottom:4px}
+.step p{font-size:15px}
+.step .tip{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.tip b{color:var(--ink)}
+.inbox{margin:10px 0 0;background:#fff;border:1px solid #e3e3e3;border-radius:10px;display:flex;gap:10px;align-items:center;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:13px}
+.avatar{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.from{font-weight:800}.snip{font-size:12px;color:#707070}
+
+.confirm{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px;margin:22px 0 12px;cursor:pointer;user-select:none;font-size:15px;font-weight:600}
+.confirm input{position:absolute;opacity:0}
+.confirm:focus-within{outline:3px solid #9dbdf0;outline-offset:2px}
+.box{flex:none;width:24px;height:24px;border:2px solid var(--navy);border-radius:6px;display:grid;place-items:center;transition:.15s}
+.box svg{opacity:0}
+.checked,.checked .box{border-color:var(--ok)}
+.checked .box{background:var(--ok)}.checked .box svg{opacity:1}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--pink);color:#fff;font-weight:800;font-size:19px;padding:18px 14px;border-radius:12px;box-shadow:0 4px 0 var(--navy);transition:.15s}
+.cta.locked{background:#747f91;box-shadow:0 4px 0 #566072;cursor:not-allowed}
+.cta-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:12px}
+
+.mistakes{margin:32px 0 22px}
+.mistakes h4{font-size:21px;color:var(--navy);margin-bottom:12px}
+.m-row{display:flex;gap:10px;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.m-row:last-child{border-bottom:1px solid var(--line)}
+.x{color:var(--red);font-weight:800}.c{color:var(--ok);font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+summary{cursor:pointer;padding:13px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details p{padding:0 14px 14px;font-size:14.5px}
+.help{margin-top:32px;text-align:center;background:var(--navy);color:#fff;border-radius:14px;padding:20px}
+.help h5{font-size:19px;margin-bottom:4px}
+.help p{font-size:14.5px}.help a{font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Meta Pixel fallback for visitors without JavaScript -->
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=3630370627122409&ev=PageView&noscript=1"
+/></noscript>
+<div class="topbar">Need help? Email <a href="mailto:support@drawfantasymaps.com">support@drawfantasymaps.com</a>. I answer within 12 hours.</div>
+
+<main class="wrap">
+  <div class="progress" aria-hidden="true">
+    <div class="p-step done"><div class="p-bar"></div>Paid ✓</div>
+    <div class="p-step now"><div class="p-bar"></div>Sign in</div>
+    <div class="p-step"><div class="p-bar"></div>Start creating</div>
+  </div>
+
+  <header class="hero">
+    <h1>You're in! 🎉<br>One last step.</h1>
+    <p>Your payment worked. <b>You just need to sign in to get your course.</b> It takes about 60 seconds.</p>
+  </header>
+
+  <section class="alert">
+    <div class="alert-tag">⚠ Most people get stuck here</div>
+    <h2>Sign in with the <u>same email</u> you used to pay.</h2>
+    <p>Your course is attached to that email. If you sign in with a different one, your course won't be there.</p>
+    <div class="email-box">✉️ The email you used at checkout</div>
+  </section>
+
+  <div class="steps-title">Do these 3 steps</div>
+
+  <div class="step">
+    <div class="num">1</div>
+    <div>
+      <h3>Find your confirmation email</h3>
+      <p>Look for this email in your inbox. It's from Whop, the platform that hosts the course.</p>
+      <div class="inbox">
+        <div class="avatar">W</div>
+        <div>
+          <div class="from">Easy Paper Arts via Whop</div>
+          <div>Easy Paper Arts Order Confirmation</div>
+          <div class="snip">Thank you for your purchase…</div>
+        </div>
+      </div>
+      <p class="tip"><b>Not there?</b> Check <b>Spam</b>, <b>Junk</b> and <b>Promotions</b>, or search your inbox for "Whop".</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <div>
+      <h3>Tap the button below and sign in</h3>
+      <p>Enter the <b>same email</b> you paid with. Whop will email you a short code, so there's no password to remember.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <div>
+      <h3>Open Paper Portrait Studio</h3>
+      <p>Once you're signed in, Paper Portrait Studio is in your Whop library. Bookmark it so you can come back anytime.</p>
+    </div>
+  </div>
+
+  <label class="confirm" id="confirm">
+    <input type="checkbox" id="confirmBox" autocomplete="off">
+    <span class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+    <span>Got it. I'll sign in with the <b>same email I paid with</b>.</span>
+  </label>
+
+  <a class="cta" id="cta" href="https://whop.com/easy-paper-arts/" target="_blank" rel="noopener">Access Paper Portrait Studio →</a>
+  <p class="cta-note" id="ctaNote" aria-live="polite">Opens Whop in a new tab</p>
+
+  <section class="mistakes">
+    <h4>Avoid these mistakes</h4>
+    <div class="m-row"><span class="x">✕</span><span>Making a new Whop account with a different email. Your course won't be there.</span></div>
+    <div class="m-row"><span class="x">✕</span><span>Looking for the course on this website. It's on Whop, not here.</span></div>
+    <div class="m-row"><span class="c">✓</span><span>Same email, sign in on Whop, and you're ready to start your first portrait.</span></div>
+  </section>
+
+  <section>
+    <details>
+      <summary>I signed in but don't see the course</summary>
+      <p>You're probably signed in with a different email. Log out of Whop, then sign in again with the email from your receipt.</p>
+    </details>
+    <details>
+      <summary>I never got the confirmation email</summary>
+      <p>Give it 5–10 minutes and check Spam and Promotions. Still nothing? Email me the address you paid with and I'll sort it out.</p>
+    </details>
+    <details>
+      <summary>I typed the wrong email at checkout</summary>
+      <p>No problem. Email support with the email you <i>meant</i> to use and your name, and I'll move your access over.</p>
+    </details>
+  </section>
+
+  <div class="help">
+    <h5>Still stuck? I've got you.</h5>
+    <p>Email <a href="mailto:support@drawfantasymaps.com">support@drawfantasymaps.com</a> and include the email you paid with. Replies within 12 hours.</p>
+  </div>
+</main>
+
+<script>
+  // The button starts locked; ticking the box unlocks it
+  const cta = document.getElementById('cta');
+  const box = document.getElementById('confirmBox');
+  const label = document.getElementById('confirm');
+  const note = document.getElementById('ctaNote');
+  function update() {
+    label.classList.toggle('checked', box.checked);
+    cta.classList.toggle('locked', !box.checked);
+    note.textContent = box.checked ? 'Opens Whop in a new tab' : 'Tick the box above to unlock the button';
+  }
+  box.addEventListener('change', update);
+  update();
+  cta.addEventListener('click', e => {
+    if (box.checked) return;
+    e.preventDefault();
+    label.classList.remove('shake'); void label.offsetWidth; label.classList.add('shake');
+    label.scrollIntoView({block: 'center'});
+  });
+</script>
+</body>
+</html>
