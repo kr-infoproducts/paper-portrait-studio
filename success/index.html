@@ -14,6 +14,15 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '3630370627122409');
 fbq('track', 'PageView');
+// Count the sale once per browser (not on refresh), and never for a failed payment
+(function () {
+  if (/^(failed|canceled)$/.test(new URLSearchParams(location.search).get('status'))) return;
+  try {
+    if (localStorage.getItem('purchaseTracked')) return;
+    localStorage.setItem('purchaseTracked', '1');
+  } catch (e) {}
+  fbq('track', 'Purchase', { value: 47.00, currency: 'USD' });
+})();
 </script>
 <!-- End Meta Pixel Code -->
 <!-- Microsoft Clarity -->
