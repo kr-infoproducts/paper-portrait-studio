@@ -93,6 +93,11 @@ src="https://www.facebook.com/tr?id=3630370627122409&ev=PageView&noscript=1"
 <script type="module">
   const checkout = window.WhopElements().checkout.create({
     plan: "plan_QsB07UAFbApKh",
+    // Whop only accepts a secure (https) return address
+    ...(location.protocol === "https:" && { returnUrl: location.origin + "/success/" }),
+    onComplete: ({ result }) => {
+      if (result === "payment") location.assign("/success/");
+    },
   });
 
   checkout.create("checkout").mount("#whop-checkout");
